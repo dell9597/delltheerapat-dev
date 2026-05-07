@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
-
 :root {
   --font-sora: 'Sora', sans-serif;
   --font-jetbrains: 'JetBrains Mono', monospace;
@@ -35,7 +33,7 @@
 
 @layer utilities {
   .text-gradient {
-    @apply bg-gradient-to-r from-orange-500 to-orange-700 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-orange-500 via-amber-500 to-sky-500 bg-clip-text text-transparent;
   }
 
   .noise-overlay {

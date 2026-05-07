@@ -3,6 +3,8 @@ import { Sora, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
+const siteUrl = "https://dell9597.github.io/delltheerapat-dev";
+
 const sora = Sora({
   subsets: ["latin"],
   variable: "--font-sora",
@@ -16,40 +18,37 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://yourdomain.com"),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Frontend Architect | React & WordPress Expert",
-    template: "%s | Frontend Architect",
+    default: "Dell Theerapat | Frontend Developer",
+    template: "%s | Dell Theerapat",
   },
   description:
-    "Senior Frontend Developer & Architect specializing in React, Next.js, and WordPress. Turning complex Figma designs into high-performance web systems. Based in Thailand.",
+    "Portfolio of Dell Theerapat, a frontend developer in Thailand building WordPress, React, and Next.js sites that are quick, clear, and easier to maintain.",
   keywords: [
-    "Frontend Developer",
+    "Dell Theerapat",
+    "Frontend Developer Thailand",
     "React Developer",
-    "Next.js",
+    "Next.js Developer",
     "WordPress Developer",
-    "Frontend Architect",
-    "TypeScript",
+    "Tailwind CSS",
     "Web Performance",
-    "SEO Optimization",
   ],
-  authors: [{ name: "Your Name" }],
-  creator: "Your Name",
+  authors: [{ name: "Dell Theerapat" }],
+  creator: "Dell Theerapat",
   openGraph: {
     type: "website",
     locale: "en_US",
     alternateLocale: "th_TH",
-    url: "https://yourdomain.com",
-    siteName: "Frontend Architect Portfolio",
-    title: "Frontend Architect | React & WordPress Expert",
-    description: "Senior Frontend Developer turning complex designs into high-performance web systems.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Frontend Architect Portfolio" }],
+    url: siteUrl,
+    siteName: "Dell Theerapat Portfolio",
+    title: "Dell Theerapat | Frontend Developer",
+    description: "WordPress, React, and Next.js sites built with clear structure, responsive UI, and practical performance work.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Frontend Architect | React & WordPress Expert",
-    description: "Senior Frontend Developer turning complex designs into high-performance web systems.",
-    images: ["/og-image.png"],
+    title: "Dell Theerapat | Frontend Developer",
+    description: "WordPress, React, and Next.js sites built with clear structure, responsive UI, and practical performance work.",
   },
   robots: {
     index: true,
@@ -63,10 +62,10 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://yourdomain.com",
+    canonical: siteUrl,
     languages: {
-      "en-US": "https://yourdomain.com",
-      "th-TH": "https://yourdomain.com/th",
+      "en-US": siteUrl,
+      "th-TH": siteUrl,
     },
   },
 };
@@ -79,8 +78,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${sora.variable} ${jetbrains.variable} font-sans antialiased bg-white dark:bg-neutral-950`}>
-        
-        {/* 1. Theme Detection Script: รันก่อน UI เริ่มทำงานเพื่อป้องกันการกระพริบของสี */}
         <Script id="theme-logic" strategy="beforeInteractive">
           {`
             (function() {
@@ -97,7 +94,6 @@ export default function RootLayout({
           `}
         </Script>
 
-        {/* 2. JSON-LD Structured Data: สำหรับ SEO */}
         <Script
           id="json-ld-schema"
           type="application/ld+json"
@@ -106,21 +102,18 @@ export default function RootLayout({
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Person",
-            name: "Your Name",
-            jobTitle: "Frontend Architect",
-            description: "Senior Frontend Developer specializing in React, Next.js, and WordPress architectures.",
-            url: "https://yourdomain.com",
+            name: "Dell Theerapat",
+            jobTitle: "Frontend Developer",
+            description: "Frontend developer working with React, Next.js, WordPress, responsive UI, and practical performance fixes.",
+            url: siteUrl,
             sameAs: [
-              "https://github.com/yourusername",
-              "https://linkedin.com/in/yourusername",
+              "https://github.com/dell9597",
+              "https://linkedin.com/in/dell-theerapat",
             ],
             knowsAbout: [
-              "React", "Next.js", "TypeScript", "WordPress", "Web Performance", "SEO",
+              "React", "Next.js", "TypeScript", "WordPress", "Tailwind CSS", "Web Performance", "SEO",
             ],
-            offers: {
-              "@type": "Offer",
-              description: "Frontend development, WordPress development, and web performance consulting",
-            },
+            email: "mailto:theerapat.traikaew@gmail.com",
           })}
         </Script>
 

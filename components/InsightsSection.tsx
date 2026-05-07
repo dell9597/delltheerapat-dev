@@ -8,6 +8,10 @@ const tagColors: Record<string, string> = {
   Architecture: "bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800",
   Performance: "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 border-green-200 dark:border-green-800",
   Tooling: "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800",
+  Process: "bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800",
+  Experience: "bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800",
+  Internship: "bg-sky-100 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-800",
+  Education: "bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-800",
 };
 
 export default function InsightsSection({ lang }: { lang: Lang }) {
@@ -15,11 +19,9 @@ export default function InsightsSection({ lang }: { lang: Lang }) {
 
   return (
     <section id="insights" className="py-24 lg:py-32 bg-white dark:bg-neutral-950 relative overflow-hidden">
-      {/* Decorative Grid Background */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -32,7 +34,7 @@ export default function InsightsSection({ lang }: { lang: Lang }) {
               <span className="w-1 h-1 bg-orange-500 rounded-full animate-pulse" />
               {t.badge}
             </span>
-            <h2 className="text-4xl sm:text-6xl font-bold text-neutral-900 dark:text-white mb-6 tracking-tight">
+            <h2 className="text-4xl sm:text-6xl font-bold text-neutral-950 dark:text-white mb-6 tracking-tight leading-tight">
               {t.headline}{" "}
               <span className="text-gradient inline-block">{t.headlineAccent}</span>
             </h2>
@@ -48,7 +50,7 @@ export default function InsightsSection({ lang }: { lang: Lang }) {
             viewport={{ once: true }}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="flex-shrink-0 inline-flex items-center gap-2 px-6 py-3 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 rounded-full text-sm font-bold transition-all shadow-lg shadow-neutral-200 dark:shadow-none"
+            className="flex-shrink-0 inline-flex items-center gap-2 px-6 py-3 bg-neutral-950 dark:bg-white text-white dark:text-neutral-950 rounded-full text-sm font-bold transition-all shadow-lg shadow-neutral-200 dark:shadow-none"
           >
             <BookOpen className="w-4 h-4" />
             {t.readMore}
@@ -56,7 +58,6 @@ export default function InsightsSection({ lang }: { lang: Lang }) {
           </motion.a>
         </div>
 
-        {/* Posts Grid */}
         <div className="grid md:grid-cols-3 gap-8">
           {t.posts.map((post, i) => (
             <motion.article
@@ -65,9 +66,8 @@ export default function InsightsSection({ lang }: { lang: Lang }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1, duration: 0.7 }}
-              className="group relative bg-white dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800/50 rounded-3xl p-8 hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-500 cursor-pointer overflow-hidden"
+              className="group relative bg-white dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800/50 rounded-2xl p-8 hover:-translate-y-1 hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-500 cursor-pointer overflow-hidden"
             >
-              {/* Animated Progress Border Effect */}
               <div className="absolute top-0 left-0 w-full h-1 bg-neutral-100 dark:bg-neutral-800 overflow-hidden">
                 <motion.div 
                   initial={{ x: "-100%" }}
