@@ -28,6 +28,8 @@ export const translations = {
       codeLine1: "React, Next.js, TypeScript",
       codeLine2: "REST APIS, JSON, Git",
       codeLine3: "WordPress, ACF, WooCommerce",
+      ready: "Ready to deploy",
+      scroll: "Scroll Down",
     },
     trust: {
       label: "Project experience across",
@@ -173,6 +175,8 @@ export const translations = {
       codeLine1: "React, Next.js, TypeScript",
       codeLine2: "REST APIS, JSON, Git",
       codeLine3: "WordPress, ACF, WooCommerce",
+      ready: "Ready to deploy",
+      scroll: "เลื่อนลง",
     },
     trust: {
       label: "ประสบการณ์จากโปรเจกต์",
