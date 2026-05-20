@@ -54,7 +54,6 @@ export default function Footer({ lang }: { lang: Lang }) {
             © {year} delltheerapat. {t.rights}
           </p>
           <p className="text-xs text-neutral-500 flex items-center gap-1.5">
-            {lang === "en" ? "Built with" : "สร้างด้วย"} <Heart className="w-3 h-3 text-orange-500 fill-orange-500" /> Next.js & Tailwind
           </p>
         </div>
       </div>
