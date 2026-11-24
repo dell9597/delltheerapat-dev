@@ -63,91 +63,110 @@ export default function WorkSection({ lang }: { lang: Lang }) {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {t.projects.map((project, i) => (
-            <motion.article
-              key={project.client}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ delay: i * 0.15, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className={`project-card group relative bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_26px_80px_-40px_rgba(0,0,0,0.45)] ${cardColors[i].border}`}
-            >
-              <div className="shimmer-overlay absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full pointer-events-none z-20" />
-              <div className={`absolute inset-x-0 top-0 h-28 bg-gradient-to-br ${cardColors[i].wash}`} />
-              <div className={`h-1.5 w-full ${cardColors[i].accent} opacity-80`} />
+        <div className="grid md:grid-cols-2 gap-8">
+          {t.projects.map((project, i) => {
+            const colors = cardColors[i % cardColors.length];
+            return (
+              <motion.article
+                key={project.client}
+                id={`project-${i + 1}`}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ delay: i * 0.15, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                className={`project-card group relative bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_26px_80px_-40px_rgba(0,0,0,0.45)] ${colors.border}`}
+              >
+                <div className="shimmer-overlay absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full pointer-events-none z-20" />
+                <div className={`absolute inset-x-0 top-0 h-28 bg-gradient-to-br ${colors.wash}`} />
+                <div className={`h-1.5 w-full ${colors.accent} opacity-80`} />
 
-              <div className="relative p-8 flex flex-col min-h-[33rem]">
-                <motion.div
-                  initial={{ scale: 0.9, opacity: 0 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 0.5 + i * 0.1 }}
-                  className={`inline-flex w-fit items-center gap-2 text-xs font-black ${cardColors[i].metric} bg-white/90 dark:bg-neutral-800 border border-current/20 px-4 py-2 rounded-full mb-6 shadow-sm`}
-                >
-                  <TrendingUp className="w-3.5 h-3.5" />
-                  {project.metric}
-                </motion.div>
+                <div className="relative p-8 flex flex-col min-h-[33rem]">
+                  <motion.div
+                    initial={{ scale: 0.9, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: 0.5 + i * 0.1 }}
+                    className={`inline-flex w-fit items-center gap-2 text-xs font-black ${colors.metric} bg-white/90 dark:bg-neutral-800 border border-current/20 px-4 py-2 rounded-full mb-6 shadow-sm`}
+                  >
+                    <TrendingUp className="w-3.5 h-3.5" />
+                    {project.metric}
+                  </motion.div>
 
-                <div className="mb-6">
-                  <p className="text-[10px] text-orange-500 dark:text-orange-400 font-black uppercase tracking-[0.3em] mb-2">
-                    {project.client}
+                  <div className="mb-6">
+                    <p className="text-[10px] text-orange-500 dark:text-orange-400 font-black uppercase tracking-[0.3em] mb-2">
+                      {project.client}
+                    </p>
+                    <h3 className="text-2xl font-bold text-neutral-950 dark:text-white leading-tight group-hover:text-orange-500 transition-colors duration-300">
+                      {project.title}
+                    </h3>
+                  </div>
+
+                  <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-8">
+                    {project.desc}
                   </p>
-                  <h3 className="text-2xl font-bold text-neutral-950 dark:text-white leading-tight group-hover:text-orange-500 transition-colors duration-300">
-                    {project.title}
-                  </h3>
-                </div>
 
-                <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-8 line-clamp-4">
-                  {project.desc}
-                </p>
-
-                <div className="bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-100 dark:border-neutral-700/50 rounded-xl p-5 mb-8 transition-colors duration-300 group-hover:bg-neutral-100 dark:group-hover:bg-neutral-800">
-                  <div className="flex items-center gap-2 mb-2">
-                    <div className={`w-1.5 h-1.5 rounded-full ${cardColors[i].accent}`} />
-                    <p className="text-[10px] font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest">
-                      {t.result}
+                  <div className="bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-100 dark:border-neutral-700/50 rounded-xl p-5 mb-8 transition-colors duration-300 group-hover:bg-neutral-100 dark:group-hover:bg-neutral-800">
+                    <div className="flex items-center gap-2 mb-2">
+                      <div className={`w-1.5 h-1.5 rounded-full ${colors.accent}`} />
+                      <p className="text-[10px] font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest">
+                        {t.result}
+                      </p>
+                    </div>
+                    <p className="text-sm font-bold text-neutral-800 dark:text-neutral-200 leading-relaxed">
+                      {project.result}
                     </p>
                   </div>
-                  <p className="text-sm font-bold text-neutral-800 dark:text-neutral-200 leading-relaxed">
-                    {project.result}
-                  </p>
-                </div>
 
-                <div className="flex flex-wrap gap-2 mb-8">
-                  {project.tags.map((tag, j) => (
-                    <motion.span
-                      key={tag}
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: 0.6 + j * 0.05 }}
-                      className="flex items-center gap-1.5 text-[11px] font-bold bg-neutral-100 dark:bg-neutral-800/80 text-neutral-600 dark:text-neutral-400 px-3 py-1.5 rounded-lg border border-neutral-200/50 dark:border-neutral-700/50"
-                    >
-                      <Tag className="w-3 h-3 text-orange-500/70" />
-                      {tag}
-                    </motion.span>
-                  ))}
-                </div>
+                  <div className="flex flex-wrap gap-2 mb-8">
+                    {project.tags.map((tag, j) => (
+                      <motion.span
+                        key={tag}
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: 0.6 + j * 0.05 }}
+                        className="flex items-center gap-1.5 text-[11px] font-bold bg-neutral-100 dark:bg-neutral-800/80 text-neutral-600 dark:text-neutral-400 px-3 py-1.5 rounded-lg border border-neutral-200/50 dark:border-neutral-700/50"
+                      >
+                        <Tag className="w-3 h-3 text-orange-500/70" />
+                        {tag}
+                      </motion.span>
+                    ))}
+                  </div>
 
-                <div className="mt-auto pt-6 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
-                  <motion.button
-                    type="button"
-                    whileHover={{ x: 5 }}
-                    onClick={() => setSelectedUrl(project.url)}
-                    className={`flex items-center gap-2 text-sm font-bold ${cardColors[i].metric} transition-all`}
-                  >
-                    <span className="relative">
-                      {t.viewCase}
-                      <span className="absolute bottom-0 left-0 w-full h-[2px] bg-current scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-                    </span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </motion.button>
-                  <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={t.openSite} className="text-neutral-300 hover:text-orange-500 transition-colors">
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
+                  <div className="mt-auto pt-6 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
+                    {project.url === "https://owndays-test.netlify.app/" ? (
+                      <motion.a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        whileHover={{ x: 5 }}
+                        className={`flex items-center gap-2 text-sm font-bold ${colors.metric} hover:underline`}
+                      >
+                        {t.viewCase}
+                        <ArrowUpRight className="w-4 h-4" />
+                      </motion.a>
+                    ) : (
+                      <>
+                        <motion.button
+                          type="button"
+                          whileHover={{ x: 5 }}
+                          onClick={() => setSelectedUrl(project.url)}
+                          className={`flex items-center gap-2 text-sm font-bold ${colors.metric} transition-all`}
+                        >
+                          <span className="relative">
+                            {t.viewCase}
+                            <span className="absolute bottom-0 left-0 w-full h-[2px] bg-current scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+                          </span>
+                          <ArrowUpRight className="w-4 h-4" />
+                        </motion.button>
+                        <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={t.openSite} className="text-neutral-300 hover:text-orange-500 transition-colors">
+                          <ExternalLink className="w-4 h-4" />
+                        </a>
+                      </>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </motion.article>
-          ))}
+              </motion.article>
+            );
+          })}
         </div>
       </div>
 

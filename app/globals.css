@@ -8,6 +8,10 @@
 }
 
 @layer base {
+  section[id], article[id] {
+    scroll-margin-top: 5rem;
+  }
+
   * {
     scroll-behavior: smooth;
   }
