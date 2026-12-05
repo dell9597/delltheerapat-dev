@@ -1,11 +1,11 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  output: 'export',
-  images: {
-    unoptimized: true,
-  },
-  basePath: '/delltheerapat-dev',
-  assetPrefix: '/delltheerapat-dev',
-};
+const basePath = "/delltheerapat-dev";
 
-export default nextConfig;
+/** @type {import("next").NextConfig} */
+export default {
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
+  basePath,
+  assetPrefix: basePath,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
+};
