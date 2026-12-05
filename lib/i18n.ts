@@ -23,7 +23,7 @@ export const translations = {
     dates: ["Sep 2023 – Sep 2026", "Nov 2022 – Mar 2023"],
     duties: ["Built a React and TypeScript store dashboard for editing products individually or in bulk via CSV. Connected an ACF homepage editor to the WordPress REST API so content teams could publish their own updates.", "Developed seminar and event websites using Astro."],
     education: "Education", degree: "Bachelor of Computer Science", tools: "Tools I work with",
-    projects: "Selected projects", projectsIntro: "Four builds across eyewear, property, agency and service websites.",
+    projects: "Selected projects", projectsIntro: "An inventory dashboard, an eyewear campaign and websites for property, agency and service businesses.",
     preview: "Preview project", live: "Open live site", desktop: "Desktop", mobile: "Mobile", close: "Close",
     resume: "My resume", resumeIntro: "My experience, technical skills and education.",
     download: "Download JPG", open: "Open JPG in a new tab", imageInfo: "English · 1 page",
@@ -48,7 +48,7 @@ export const translations = {
     dates: ["ก.ย. 2023 – ก.ย. 2026", "พ.ย. 2022 – มี.ค. 2023"],
     duties: ["พัฒนาแดชบอร์ดด้วย React และ TypeScript ให้ทีมร้านค้าแก้สินค้าได้ทั้งรายชิ้นและเป็นชุดผ่าน CSV พร้อมเชื่อมเครื่องมือแก้หน้าแรกกับ ACF ผ่าน WordPress REST API เพื่อให้ทีมเนื้อหาอัปเดตเว็บเองได้", "พัฒนาเว็บไซต์สำหรับงานสัมมนาและอีเวนต์ด้วย Astro"],
     education: "การศึกษา", degree: "ปริญญาตรี สาขาวิทยาการคอมพิวเตอร์", tools: "เครื่องมือที่ผมใช้",
-    projects: "ผลงานที่คัดมา", projectsIntro: "สี่โปรเจกต์สำหรับคอลเลกชันแว่นตา อาคารสำนักงาน เอเจนซี และธุรกิจบริการ",
+    projects: "ผลงานที่คัดมา", projectsIntro: "แดชบอร์ดจัดการสต็อก แคมเปญแว่นตา และเว็บไซต์สำหรับอาคารสำนักงาน เอเจนซี และธุรกิจบริการ",
     preview: "พรีวิวโปรเจกต์", live: "เปิดเว็บจริง", desktop: "เดสก์ท็อป", mobile: "มือถือ", close: "ปิด",
     resume: "เรซูเม่ของผม", resumeIntro: "สรุปประสบการณ์ทำงาน ทักษะ และการศึกษา",
     download: "ดาวน์โหลด JPG", open: "เปิด JPG ในแท็บใหม่", imageInfo: "ภาษาอังกฤษ · 1 หน้า",
@@ -57,6 +57,15 @@ export const translations = {
 };
 
 export const projects = [
+  {
+    id: "stockflow",
+    name: "StockFlow",
+    url: "https://github.com/dell9597/StockFlow",
+    repository: true,
+    tags: ["Next.js", "TypeScript", "Prisma"],
+    en: "An inventory dashboard for tracking sales and low-stock items. The product catalog lets teams search by SKU, edit stock levels and add products to a draft cart.",
+    th: "แดชบอร์ดสำหรับติดตามยอดขายและสินค้าที่ใกล้หมด ทีมงานค้นหาสินค้าด้วย SKU แก้ไขจำนวนคงเหลือ และเลือกสินค้าใส่ตะกร้าร่างได้",
+  },
   { id: "owndays", name: "OWNDAYS × MELLER", url: "https://owndays-test.netlify.app/", tags: ["Next.js", "Tailwind CSS"], en: "An eyewear campaign demo that brings the collection story, frame lineup and store information into one responsive page.", th: "เดโมหน้าแคมเปญแว่นตาที่รวมเรื่องราวของคอลเลกชัน รุ่นแว่น และข้อมูลร้านค้าไว้ในหน้าเดียว รองรับทั้งมือถือและเดสก์ท็อป" },
   { id: "central", name: "Central Park Offices", url: "https://centralpark-offices.com/", tags: ["WordPress", "GSAP"], en: "A Grade-A office website for Dusit Central Park. Building specifications are grouped into sections that property teams can compare and share.", th: "เว็บอาคารสำนักงานเกรด A ของ Dusit Central Park แบ่งข้อมูลอาคารเป็นหมวดให้ทีมอสังหาฯ เปรียบเทียบและส่งต่อรายละเอียดได้ง่าย" },
   { id: "neighbors", name: "The Neighbors", url: "https://theneighbors.co/about-us/", tags: ["Brand website", "UI"], en: "An agency website that introduces the team’s creative and strategy work through its services, case studies and visual identity.", th: "เว็บไซต์แนะนำเอเจนซีที่นำเสนองานครีเอทีฟและกลยุทธ์ผ่านบริการ กรณีศึกษา และภาพลักษณ์ของทีม" },
